@@ -1,0 +1,61 @@
+name: Test report
+description: How a run went, from the assessment to the email.
+title: "[report] <entity type>, <region>"
+labels: [test-report]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`git -C ~/.claude/skills/nr-autopilot-alert-email rev-parse --short HEAD`"
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Account region
+      options: [US, EU]
+    validations:
+      required: true
+  - type: input
+    id: entity
+    attributes:
+      label: Alert's entity type
+      description: For example APM application, Kubernetes container, host, synthetic monitor.
+    validations:
+      required: true
+  - type: dropdown
+    id: reached
+    attributes:
+      label: How far did you get?
+      options:
+        - Assessment only
+        - Mock run
+        - Workflow created
+        - Test run and email
+    validations:
+      required: true
+  - type: textarea
+    id: assessment
+    attributes:
+      label: The assessment
+      description: Paste or attach `assessment.md`. Did the rating, the posture and the blind spots match what you know? Note anything false or odd.
+    validations:
+      required: true
+  - type: textarea
+    id: email
+    attributes:
+      label: The email
+      description: A screenshot or the HTML. Was the verdict right, and was Autopilot's investigation useful?
+  - type: textarea
+    id: friction
+    attributes:
+      label: Friction
+      description: Anything unclear, slow or asked twice. Use a "Stall or error" issue for a hard stop.
+  - type: checkboxes
+    id: scrubbed
+    attributes:
+      label: Data
+      options:
+        - label: I removed customer names, account IDs and keys from what I attached.
+          required: true

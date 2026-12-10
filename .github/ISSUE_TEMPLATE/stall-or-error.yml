@@ -1,0 +1,45 @@
+name: Stall or error
+description: The skill stopped, failed, or asked something odd.
+title: "[stall] <step>: <short symptom>"
+labels: [stall]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`git -C ~/.claude/skills/nr-autopilot-alert-email rev-parse --short HEAD`"
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Account region
+      options: [US, EU]
+    validations:
+      required: true
+  - type: input
+    id: entity
+    attributes:
+      label: Alert's entity type
+  - type: input
+    id: step
+    attributes:
+      label: Step
+      description: The SKILL.md step number or name, for example "4. Assess" or "13. Run".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command and the error, word for word. What did you expect?
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: scrubbed
+    attributes:
+      label: Data
+      options:
+        - label: I removed customer names, account IDs and keys from what I pasted.
+          required: true

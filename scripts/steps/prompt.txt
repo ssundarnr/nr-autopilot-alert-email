@@ -1,0 +1,22 @@
+Alert triage for "__ALERT__", New Relic account __ACCOUNT__ (pass accountId as the number __ACCOUNT__). Advisory only; change nothing.
+__CONTEXT____ALERT_QUERY____POSTURE__
+The workflow has already run the fixed checks in the evidence below, today against the same clock time last week, and given a rule-based verdict. Investigate the alert and challenge that verdict: fixed checks have blind spots, such as a short gap or spike hidden by an average over the window, or a cause outside the checked entity. The evidence already covers last week and every check listed, so don't re-run those or name them as blind spots. Follow the investigation paths above, using only data listed as available, with at most 3 NRQL queries in total and the time clauses given. Keep the rule-based verdict only if your findings don't change it. A check with no data was not checked; never call it healthy.
+
+Decide NEEDS ATTENTION, LIKELY FALSE POSITIVE or INCONCLUSIVE, a confidence %, and __TEAMS__
+
+Start your reply with the VERDICT line below, even if you write a report of your own. Reply in exactly this plain-text form: these lines and headings, in this order, with nothing before or after, even if a query fails. No markdown headings and no tables; the workflow adds the tables and queries. Do not ask questions.
+VERDICT: <NEEDS ATTENTION | LIKELY FALSE POSITIVE | INCONCLUSIVE>
+CONFIDENCE: NN%
+TEAM: <one team | none | not stated>
+RULES: <KEPT | OVERRIDDEN> - one sentence why
+SUMMARY:
+- at most 3 short bullets: what the alert saw, and what the checks show
+FINDINGS:
+- one bullet per query you ran: what you looked at, and what it showed
+BLIND SPOTS:
+- one bullet each: what the fixed checks missed this time, and a check that would cover it
+ACTIONS:
+- short bullets, the team first
+
+EVIDENCE:
+__EVIDENCE_TEXT__
