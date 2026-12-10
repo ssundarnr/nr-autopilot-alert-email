@@ -10,7 +10,7 @@ It reads freely, but it asks for your explicit yes before every create, update o
 ## Install
 1. Clone it into your skills folder:
    ```sh
-   git clone https://source.datanerd.us/ssundar/nr-autopilot-alert-email.git ~/.claude/skills/nr-autopilot-alert-email
+   git clone https://github.com/ssundarnr/nr-autopilot-alert-email.git ~/.claude/skills/nr-autopilot-alert-email
    ```
    To update later: `git -C ~/.claude/skills/nr-autopilot-alert-email pull`.
 2. You need:
